@@ -5,8 +5,8 @@
 
 #include <windows.h>
 #include <audioclient.h>
-#include <apo.h>
 #include <APOBaseExtension.h>
+#include <APOParams.h>
 
 // APO GUID - 需要唯一的 CLSID
 // {E5C4F8A1-3B2D-4C9E-8F7A-1D2E3F4A5B6C}
