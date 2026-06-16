@@ -4,6 +4,12 @@
 #include "ChannelSwapAPO.h"
 #include <mmreg.h>
 #include <stdio.h>
+#include <initguid.h>
+
+// 定义 GUID，避免链接错误
+DEFINE_GUID(IID_IAudioProcessingObject, 0x9AB280DE, 0x9A61, 0x4C83, 0x9E, 0x27, 0x5B, 0x67, 0x7D, 0x6A, 0xBE, 0x07);
+DEFINE_GUID(IID_IAudioProcessingObjectRT, 0x5F5A0F5A, 0x1C62, 0x4FCC, 0x9E, 0xF9, 0xC3, 0xE3, 0xA9, 0xD3, 0x3E, 0x3D);
+DEFINE_GUID(IID_IAudioProcessingObjectConfiguration, 0x7C18637F, 0x41E5, 0x4D93, 0x8C, 0x12, 0x35, 0x5B, 0x6A, 0x76, 0x3C, 0x25);
 
 // 全局变量
 LONG g_lDllRefCount = 0;
@@ -183,25 +189,8 @@ STDMETHODIMP CChannelSwapAPO::Process(UINT32 _u32NumInputConnections,
         memcpy(pOutRight, pLeft, u32BytesPerSample);
     }
 
+    pOutput->u32ValidFrameCount = pInput->u32ValidFrameCount;
     return S_OK;
-}
-
-HRESULT CChannelSwapAPO::GetParamsSize(DWORD* cbParams)
-{
-    if (cbParams == nullptr)
-        return E_POINTER;
-    *cbParams = 0; // 不需要参数
-    return S_OK;
-}
-
-HRESULT CChannelSwapAPO::GetParams(LPVOID pParams, DWORD cbParams)
-{
-    return S_OK; // 无参数
-}
-
-HRESULT CChannelSwapAPO::SetParams(const LPVOID pParams, DWORD cbParams)
-{
-    return S_OK; // 无参数
 }
 
 // ============================================================================

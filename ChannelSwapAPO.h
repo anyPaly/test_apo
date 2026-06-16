@@ -5,16 +5,18 @@
 
 #include <windows.h>
 #include <audioclient.h>
-#include <APOBaseExtension.h>
-#include <APOParams.h>
+#include <mmreg.h>
+#include <ks.h>
+#include <portcls.h>
+#include <audioenginebaseapo.h>
 
 // APO GUID - 需要唯一的 CLSID
 // {E5C4F8A1-3B2D-4C9E-8F7A-1D2E3F4A5B6C}
 DEFINE_GUID(CLSID_ChannelSwapAPO, 
     0xE5C4F8A1, 0x3B2D, 0x4C9E, 0x8F, 0x7A, 0x1D, 0x2E, 0x3F, 0x4A, 0x5B, 0x6C);
 
-// APO 类
-class CChannelSwapAPO : public CApoBaseExtension
+// APO 类 - 使用 CAudioEngineBaseAPO 作为基类
+class CChannelSwapAPO : public CAudioEngineBaseAPO
 {
 public:
     CChannelSwapAPO();
@@ -41,11 +43,6 @@ public:
                          APO_CONNECTION_BUFFER* _pOutputConnections,
                          UINT64 _u64DevicePosition,
                          UINT64 _u64QPCPosition);
-
-    // CApoBaseExtension 虚函数
-    virtual HRESULT GetParamsSize(DWORD* cbParams);
-    virtual HRESULT GetParams(LPVOID pParams, DWORD cbParams);
-    virtual HRESULT SetParams(const LPVOID pParams, DWORD cbParams);
 
 private:
     LONG m_lRefCount;

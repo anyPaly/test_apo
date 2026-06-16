@@ -7,11 +7,41 @@
 *.pdb
 *.exp
 *.ilk
+*.iobj
+*.ipdb
 *.tlog
 *.lastbuildstate
-*.vcxproj.user
+# Build directories
 Debug/
 Release/
 x64/
 Win32/
+build/
+dist/
+# Dependencies
+node_modules/
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+# Editors
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+# Logs and temp files
+*.log
+*.tmp
+*.temp
+# Environment
+.env
+.env.local
+*.env.*
+# OS generated files
+.DS_Store
+Thumbs.db
 ```
